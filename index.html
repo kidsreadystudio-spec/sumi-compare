@@ -282,6 +282,8 @@ main#app.sceneq{max-width:1040px}
 .dream .cf{position:absolute;font-style:normal;font-size:30px;animation:pop 1.8s ease-out infinite;opacity:0}
 .dream .c1{left:12%;top:60%}.dream .c2{left:22%;top:30%;animation-delay:.3s}.dream .c3{left:6%;top:42%;animation-delay:.9s}.dream .c4{right:14%;top:35%;animation-delay:.6s}.dream .c5{right:6%;top:58%;animation-delay:1.2s}.dream .c6{right:24%;top:20%;animation-delay:1.5s}
 @keyframes pop{0%{opacity:0;transform:translateY(20px) scale(.4) rotate(0)}25%{opacity:1}100%{opacity:0;transform:translateY(-70px) scale(1.2) rotate(40deg)}}
+
+/* 開場影片滿版 */.vid{position:fixed!important;inset:0;width:100vw;height:100vh;height:100dvh;z-index:60;border-radius:0!important;flex:none}.vid video{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 50%}.vid .mu{z-index:2;top:calc(14px + env(safe-area-inset-top,0px))}.vid .vplay,.vid .hint{z-index:2}.vid .hint{bottom:calc(16px + env(safe-area-inset-bottom,0px))}@media (orientation:landscape){.vid,.vid video{background:#F8F0E3!important}.vid video{object-fit:contain}}.vid video{background:#F8F0E3}
 </style>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
