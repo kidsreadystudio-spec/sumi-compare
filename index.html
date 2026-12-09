@@ -470,7 +470,7 @@ function unlock(){if(unlocked)return;unlocked=true;try{const ts=SFX.tap();voxEl.
   setTimeout(()=>Object.keys(MOODS).forEach((m,k)=>setTimeout(()=>url("m_"+m,()=>moodBuf(MOODS[m])),k*400)),1500);}
 function sfx(n){try{sfxEl.muted=false;sfxEl.src=SFX[n]();sfxEl.currentTime=0;sfxEl.play().catch(()=>{});}catch(e){}}
 const pend={music:false,hello:null};
-function setMood(m){try{const ch=mood!==m;if(ch){mood=m;bgm.src=url("m_"+m,()=>moodBuf(MOODS[m]));}bgm.muted=!musicOn;
+function setMood(m){try{let ch=mood!==m;if(ch){mood=m;const f=m==="night"?"bgm_night.wav":"bgm.wav";if(!bgm.src.endsWith(f))bgm.src=f;else ch=false;}bgm.muted=!musicOn;
   if(ch||bgm.paused){const p=bgm.play();if(p&&p.catch)p.catch(()=>{pend.music=true;});}}catch(e){}}
 mu.onclick=()=>{musicOn=!musicOn;mu.textContent=musicOn?"🎵":"🔇";bgm.muted=!musicOn;if(musicOn&&bgm.paused&&mood)bgm.play().catch(()=>{});};
 document.addEventListener("visibilitychange",()=>{if(document.hidden)bgm.pause();else if(musicOn&&mood)bgm.play().catch(()=>{});});
